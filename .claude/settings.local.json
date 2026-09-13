@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v -E '\\\\.\\(pt|pyc\\)$')",
+      "Bash(/Users/gabrieltelles/Downloads/camera-main/venv/bin/pip list *)",
+      "Bash(./venv/bin/python -c ' *)",
+      "Bash(./venv/bin/python -m py_compile guardai.py)",
+      "Bash(./venv/bin/python -)",
+      "Bash(./venv/bin/python *)",
+      "Bash(./venv/bin/pip list *)",
+      "Bash(./venv/bin/pip show *)",
+      "Bash(curl -s http://127.0.0.1:8000/api/health)",
+      "Bash(curl -s http://127.0.0.1:8000/api/status)",
+      "Bash(curl -s http://127.0.0.1:8000/api/incidents)",
+      "Bash(curl -s http://127.0.0.1:8000/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/static/dashboard.js)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://127.0.0.1:8000/static/dashboard.css)",
+      "Bash(curl -s -I --max-time 2 http://127.0.0.1:8000/api/camera/stream)",
+      "Bash(curl -s --max-time 2 http://127.0.0.1:8000/api/camera/stream -o /tmp/stream_sample.bin)",
+      "Read(//tmp/**)",
+      "Bash(python3 -c ' *)",
+      "Bash(node --check frontend/dashboard.js)",
+      "Skill(claude-in-chrome)",
+      "Bash(curl -s http://127.0.0.1:8000/static/dashboard.js)",
+      "Bash(awk '/id=\"view-dashboard\"/,/DASHBOARD ====/')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://127.0.0.1:8000/)",
+      "Bash(open -a \"Google Chrome\" \"http://127.0.0.1:8420/\")",
+      "Bash(open \"http://127.0.0.1:8420/\")"
+    ]
+  }
+}

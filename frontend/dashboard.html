@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+  GuardAI EPI — dashboard.
+
+  ALTERADO (vigilância -> EPI): o card "Detecção de Arma" virou
+  "Conformidade de EPI" e ganhou ao lado "EPI Exigido". Os ids mudaram de
+  stat-weapon/card-weapon para stat-ppe/card-ppe porque os campos
+  weapon_detected e weapon_confidence saíram de /api/status — ver o
+  comentário no topo de dashboard.js.
+
+  Fora do Dashboard, as abas Câmeras, Clientes, Incidentes, Relatórios e
+  Configurações continuam com dados de demonstração fixos no HTML. Os textos
+  de vigilância deles foram trocados por texto de EPI, mas nenhum desses
+  números vem do backend.
+-->
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUARDAI EPI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <div class="logo-box">
+            <div class="logo-text">GUARDAI<span>EPI</span></div>
+        </div>
+
+        <nav id="nav">
+            <a class="active" data-view="dashboard"><span class="dot"></span>Dashboard</a>
+            <a data-view="cameras"><span class="dot"></span>Câmeras</a>
+            <a data-view="clientes"><span class="dot"></span>Clientes</a>
+            <a data-view="incidentes"><span class="dot"></span>Incidentes</a>
+            <a data-view="alertas"><span class="dot"></span>Alertas</a>
+            <a data-view="relatorios"><span class="dot"></span>Relatórios</a>
+            <a data-view="configuracoes"><span class="dot"></span>Configurações</a>
+        </nav>
+
+        <div class="sidebar-status" id="sidebar-status">
+            <span class="pulse" id="sidebar-pulse"></span>
+            <span id="sidebar-status-text">Conectando ao backend...</span>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow" id="view-eyebrow">Painel de controle</span>
+                <h1 id="view-title">Bem-vindo de volta, Admin</h1>
+            </div>
+            <div class="clock" id="clock">--:--:--</div>
+        </header>
+
+        <!-- ============ DASHBOARD ============ -->
+        <div class="view active" id="view-dashboard">
+        <section class="camera-hero" id="dashboard-camera-grid">
+            <div class="camera-hero-head">
+                <div>
+                    <span class="camera-hero-label">Câmera Principal · Teste</span>
+                    <h2>Conformidade de EPI em tempo real</h2>
+                </div>
+                <div class="camera-hero-meta">
+                    <span class="section-sub" id="stream-fps">-- FPS</span>
+                    <span class="live-badge offline" id="primary-live-badge"><span class="rec"></span><span id="camera-status-text">--</span></span>
+                </div>
+            </div>
+            <div class="camera-feed camera-feed-hero">
+                <img id="live-stream" src="/api/camera/stream" alt="Transmissão ao vivo da câmera principal">
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="card" id="card-camera">
+                <h3>Câmera</h3>
+                <p id="stat-camera-status">--</p>
+            </div>
+
+            <div class="card" id="card-persons">
+                <h3>Pessoas Detectadas</h3>
+                <p id="stat-person-count">--</p>
+            </div>
+
+            <div class="card" id="card-risk">
+                <h3>Nível de Risco</h3>
+                <p id="stat-risk-level">--</p>
+            </div>
+
+            <div class="card" id="card-ppe">
+                <h3>Conformidade de EPI</h3>
+                <p id="stat-ppe">--</p>
+            </div>
+
+            <div class="card" id="card-required">
+                <h3>EPI Exigido</h3>
+                <p id="stat-required">--</p>
+            </div>
+        </section>
+        </div>
+        <!-- ============ /DASHBOARD ============ -->
+
+        <!-- ============ CÂMERAS ============ -->
+        <div class="view" id="view-cameras">
+            <section class="toolbar-row">
+                <div class="filter-pills">
+                    <button class="pill active">Todas (26)</button>
+                    <button class="pill">Online (24)</button>
+                    <button class="pill">Offline (2)</button>
+                    <button class="pill pill-danger">Alerta (1)</button>
+                </div>
+                <button class="btn-primary">+ Adicionar câmera</button>
+            </section>
+            <p class="section-sub" style="margin: -10px 0 18px;">Pré-visualização — grade multi-câmera de demonstração. Apenas a Câmera Principal (aba Dashboard) está conectada a um feed real.</p>
+
+            <section class="camera-grid camera-grid-full">
+                <div class="camera-card">
+                    <div class="camera-feed">
+                        <video class="camera-video" autoplay loop muted playsinline aria-label="Estab. 1 - Entrada">
+                        <source src="https://cdn.pixabay.com/video/2023/11/22/190159-887495581_large.mp4" type="video/mp4">
+                    </video>
+                        <span class="live-badge"><span class="rec"></span>LIVE</span>
+                    </div>
+                    <span>Estab. 1 — Entrada<small>CÂM-01 · 1080p</small></span>
+                </div>
+                <div class="camera-card">
+                    <div class="camera-feed">
+                        <video class="camera-video" autoplay loop muted playsinline aria-label="Estab. 1 - Corredor">
+                        <source src="https://cdn.pixabay.com/video/2020/06/01/40818-426939516_large.mp4" type="video/mp4">
+                    </video>
+                        <span class="live-badge"><span class="rec"></span>LIVE</span>
+                    </div>
+                    <span>Estab. 1 — Corredor<small>CÂM-02 · 1080p</small></span>
+                </div>
+                <div class="camera-card">
+                    <div class="camera-feed">
+                        <video class="camera-video" autoplay loop muted playsinline aria-label="Estab. 2 - Caixa">
+                        <source src="https://cdn.pixabay.com/video/2024/06/06/215610_large.mp4" type="video/mp4">
+                    </video>
+                        <span class="live-badge"><span class="rec"></span>LIVE</span>
+                    </div>
+                    <span>Estab. 2 — Caixa<small>CÂM-03 · 4K</small></span>
+                </div>
+                <div class="camera-card critical">
+                    <div class="camera-feed">
+                        <video class="camera-video" autoplay loop muted playsinline aria-label="Estab. 2 - Corredor">
+                        <source src="https://cdn.pixabay.com/video/2019/01/19/20837-312432073_large.mp4" type="video/mp4">
+                    </video>
+                        <span class="live-badge critical"><span class="rec"></span>ALERTA</span>
+                    </div>
+                    <span>Estab. 2 — Corredor<small>CÂM-04 · 1080p</small></span>
+                </div>
+                <div class="camera-card">
+                    <div class="camera-feed">
+                        <video class="camera-video" autoplay loop muted playsinline aria-label="Estab. 3 - Garagem">
+                        <source src="https://cdn.pixabay.com/video/2021/08/17/85427-588675539_large.mp4" type="video/mp4">
+                    </video>
+                        <span class="live-badge"><span class="rec"></span>LIVE</span>
+                    </div>
+                    <span>Estab. 3 — Garagem<small>CÂM-05 · 1080p</small></span>
+                </div>
+                <div class="camera-card offline-card">
+                    <div class="camera-feed">
+                        <img src="https://picsum.photos/500/300?6" alt="Estab. 3 - Área comum">
+                        <span class="live-badge offline"><span class="rec"></span>OFFLINE</span>
+                    </div>
+                    <span>Estab. 3 — Área comum<small>CÂM-06 · sem sinal</small></span>
+                </div>
+            </section>
+        </div>
+        <!-- ============ /CÂMERAS ============ -->
+
+        <!-- ============ CLIENTES ============ -->
+        <div class="view" id="view-clientes">
+            <section class="toolbar-row">
+                <input class="search-input" type="text" placeholder="Buscar cliente...">
+                <button class="btn-primary">+ Novo cliente</button>
+            </section>
+
+            <section class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Câmeras</th>
+                            <th>Plano</th>
+                            <th>Status</th>
+                            <th>Última atividade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Torre Riverside</strong><small>Condomínio residencial</small></td>
+                            <td>8</td>
+                            <td>Profissional</td>
+                            <td><span class="status-pill status-ok">Ativo</span></td>
+                            <td>há 2 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Edifício Aurora</strong><small>Condomínio residencial</small></td>
+                            <td>6</td>
+                            <td>Essencial</td>
+                            <td><span class="status-pill status-ok">Ativo</span></td>
+                            <td>há 8 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mercado Boa Vista</strong><small>Comercial</small></td>
+                            <td>4</td>
+                            <td>Essencial</td>
+                            <td><span class="status-pill status-ok">Ativo</span></td>
+                            <td>há 14 min</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Galpão Norte Log.</strong><small>Industrial</small></td>
+                            <td>5</td>
+                            <td>Profissional</td>
+                            <td><span class="status-pill status-warn">Atenção</span></td>
+                            <td>há 1h</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Residencial Vila Nova</strong><small>Condomínio residencial</small></td>
+                            <td>3</td>
+                            <td>Essencial</td>
+                            <td><span class="status-pill status-off">Inativo</span></td>
+                            <td>há 3 dias</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <!-- ============ /CLIENTES ============ -->
+
+        <!-- ============ INCIDENTES ============ -->
+        <div class="view" id="view-incidentes">
+            <section class="stats stats-3">
+                <div class="card danger">
+                    <h3>Críticos (registrados)</h3>
+                    <p id="incidents-stat-critical">--</p>
+                </div>
+                <div class="card">
+                    <h3>Em aberto</h3>
+                    <p id="incidents-stat-open">--</p>
+                </div>
+                <div class="card">
+                    <h3>Total registrado</h3>
+                    <p id="incidents-stat-total">--</p>
+                </div>
+            </section>
+
+            <section class="incident-list" id="incident-list">
+                <p class="section-sub">Carregando incidentes...</p>
+            </section>
+        </div>
+        <!-- ============ /INCIDENTES ============ -->
+
+        <!-- ============ ALERTAS ============ -->
+        <div class="view" id="view-alertas">
+            <section class="toolbar-row">
+                <div class="filter-pills">
+                    <button class="pill active">Todos</button>
+                    <button class="pill pill-danger">Críticos</button>
+                    <button class="pill pill-warn">Altos</button>
+                    <button class="pill pill-medium">Médios</button>
+                </div>
+            </section>
+
+            <section class="alerts-full-list" id="alerts-full-list">
+                <p class="section-sub">Carregando alertas...</p>
+            </section>
+        </div>
+        <!-- ============ /ALERTAS ============ -->
+
+        <!-- ============ RELATÓRIOS ============ -->
+        <div class="view" id="view-relatorios">
+            <section class="toolbar-row">
+                <div class="filter-pills">
+                    <button class="pill active">Últimos 7 dias</button>
+                    <button class="pill">Últimos 30 dias</button>
+                    <button class="pill">Personalizado</button>
+                </div>
+                <button class="btn-primary">Exportar PDF</button>
+            </section>
+
+            <section class="stats stats-3">
+                <div class="card">
+                    <h3>Total de eventos</h3>
+                    <p>148</p>
+                </div>
+                <div class="card">
+                    <h3>Tempo médio de resposta</h3>
+                    <p>41<span class="unit">s</span></p>
+                </div>
+                <div class="card">
+                    <h3>Taxa de resolução</h3>
+                    <p>94<span class="unit">%</span></p>
+                </div>
+            </section>
+
+            <section class="data-table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Estabelecimento</th>
+                            <th>Tipo de evento</th>
+                            <th>Severidade</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>27/06</td>
+                            <td>Obra 2</td>
+                            <td>EPI obrigatório ausente</td>
+                            <td><span class="status-pill status-danger">Crítico</span></td>
+                            <td>Em análise</td>
+                        </tr>
+                        <tr>
+                            <td>27/06</td>
+                            <td>Estab. 1</td>
+                            <td>Acesso não autorizado</td>
+                            <td><span class="status-pill status-warn">Alto</span></td>
+                            <td>Resolvido</td>
+                        </tr>
+                        <tr>
+                            <td>26/06</td>
+                            <td>Estab. 3</td>
+                            <td>Permanência suspeita</td>
+                            <td><span class="status-pill status-warn">Alto</span></td>
+                            <td>Resolvido</td>
+                        </tr>
+                        <tr>
+                            <td>26/06</td>
+                            <td>Estab. 1</td>
+                            <td>Aglomeração</td>
+                            <td><span class="status-pill status-medium">Médio</span></td>
+                            <td>Resolvido</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </div>
+        <!-- ============ /RELATÓRIOS ============ -->
+
+        <!-- ============ CONFIGURAÇÕES ============ -->
+        <div class="view" id="view-configuracoes">
+            <section class="settings-grid">
+                <div class="settings-card">
+                    <h3>Perfil da conta</h3>
+                    <label>Nome
+                        <input type="text" value="Admin">
+                    </label>
+                    <label>E-mail
+                        <input type="email" value="admin@guardaiepi.com.br">
+                    </label>
+                    <button class="btn-primary">Salvar alterações</button>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Notificações</h3>
+                    <div class="toggle-row">
+                        <span>Alertas críticos por e-mail</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Alertas críticos por SMS</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Resumo diário por e-mail</span>
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Regras de detecção de IA</h3>
+                    <div class="toggle-row">
+                        <span>Capacete obrigatório</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Luvas obrigatórias</span>
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Detecção de aglomeração</span>
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="toggle-row">
+                        <span>Objetos abandonados</span>
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- ============ /CONFIGURAÇÕES ============ -->
+    </main>
+
+    <aside class="alerts">
+        <h2>Alertas Recentes</h2>
+
+        <div id="alerts-sidebar-list">
+            <p class="section-sub">Carregando alertas...</p>
+        </div>
+    </aside>
+
+</div>
+
+<script src="/static/dashboard.js"></script>
+
+</body>
+</html>

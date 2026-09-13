@@ -1,0 +1,11 @@
+venv/
+.venv/
+venv-roboflow/
+__pycache__/
+*.pyc
+.DS_Store
+
+datasets/
+runs/
+
+*.log
