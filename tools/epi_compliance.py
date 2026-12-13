@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Conformidade de EPI na câmera, por linha de comando.
 
 O par deste arquivo é tools/predict_epi.py, que só imprime classe → confiança

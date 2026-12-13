@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Treina o detector de EPI localmente a partir do dataset exportado do Roboflow.
 
 Roda no venv PRINCIPAL (ultralytics + torch), não no venv-roboflow.

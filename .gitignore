@@ -9,3 +9,15 @@ datasets/
 runs/
 
 *.log
+
+# Segredos e configuração local (nunca publicar)
+.env
+.claude/
+.vscode/
+
+# Banco local de ocorrências e evidências
+*.db
+snapshots/
+
+# Arquivos separados do repositório público
+_fora_do_repositorio/

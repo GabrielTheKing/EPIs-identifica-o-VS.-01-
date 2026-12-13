@@ -1,3 +1,5 @@
+/* GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores */
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* ====================================================
    GUARDAI EPI — Dashboard de Conformidade de EPI
    Tom: central de controle corporativa, sóbria, discreta
@@ -181,6 +183,17 @@ nav a.active .dot {
     border-color: rgba(229, 72, 77, 0.3);
     color: var(--danger);
 }
+
+/* Link do código-fonte (exigido pela AGPL-3.0, seção 13) */
+.sidebar-source {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: inherit;
+    opacity: 0.6;
+    text-decoration: none;
+}
+.sidebar-source:hover { opacity: 1; text-decoration: underline; }
 
 /* ===== Views (navegação SPA) ===== */
 

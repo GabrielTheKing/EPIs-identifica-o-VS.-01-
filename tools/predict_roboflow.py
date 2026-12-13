@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Roda o modelo JÁ TREINADO no Roboflow e imprime classe → confiança → box.
 
 Nada de peso local, nada de ultralytics: a imagem sai daqui, vai para a API

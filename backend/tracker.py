@@ -1,3 +1,5 @@
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Detection-rule utilities shared by the backend and the command-line tools.
 
 This module has no dependency on OpenCV, YOLO, or FastAPI — it is pure,

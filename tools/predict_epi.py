@@ -1,4 +1,6 @@
 #!/usr/bin/env python
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """Roda o detector de EPI e imprime classe → confiança por detecção.
 
 Meta desta etapa do projeto, e nada além dela:

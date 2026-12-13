@@ -1,3 +1,5 @@
+# GuardAI EPI — Copyright (C) 2026 Gabriel Telles e colaboradores
+# SPDX-License-Identifier: AGPL-3.0-or-later
 # ALTERADO — de vigilância para conformidade de EPI.
 #
 # Este script era o detector de armas: carregava best.pt, vetava como
